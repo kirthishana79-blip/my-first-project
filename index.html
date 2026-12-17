@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI Video Studio</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101326;
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 25px;
+  background: #1c2140;
+}
+h1 { color: #8b9cff; }
+.container {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #202644;
+  border-radius: 18px;
+}
+textarea {
+  width: 95%;
+  height: 110px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+button {
+  margin: 15px;
+  padding: 14px 25px;
+  border: 0;
+  border-radius: 10px;
+  background: #7865ff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+#status { color: #a9b5ff; }
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 My AI Video Studio</h1>
+<p>Create your own AI videos</p>
+</header>
+<div class="container">
+<h2>Text to Video</h2>
+<p>Describe the video you want to create</p>
+<textarea id="prompt" placeholder="Example: A small boat crossing huge ocean waves..."></textarea>
+<br>
+<button onclick="generateVideo()">Generate Video</button>
+<p id="status">Your AI video studio is ready!</p>
+</div>
+<script>
+function generateVideo() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const status = document.getElementById("status");
+  if (!prompt) {
+    status.innerText = "Please enter a video description!";
+    return;
+  }
+  status.innerText = "Prompt received! AI video generation API will be connected next.";
+}
+</script>
+</body>
+</html>
