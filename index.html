@@ -4,69 +4,218 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My AI Video Studio</title>
+
 <style>
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101326;
-  color: white;
-  text-align: center;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#080d28,#102e70,#35116b);
+  color:white;
+  min-height:100vh;
 }
 header {
-  padding: 25px;
-  background: #1c2140;
+  text-align:center;
+  padding:30px 12px;
+  background:#101b42;
 }
-h1 { color: #8b9cff; }
+header h1 { color:#48c6ff; }
 .container {
-  max-width: 650px;
-  margin: 40px auto;
-  padding: 25px;
-  background: #202644;
-  border-radius: 18px;
+  max-width:750px;
+  margin:25px auto;
+  padding:25px;
+  background:#182c59;
+  border-radius:18px;
 }
-textarea {
-  width: 95%;
-  height: 110px;
-  padding: 12px;
-  border-radius: 10px;
-  font-size: 16px;
+h2 { color:#79caff; }
+label {
+  display:block;
+  margin:18px 0 8px;
+  font-weight:bold;
 }
+textarea,select {
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:0;
+  font-size:15px;
+}
+textarea { min-height:150px; }
 button {
-  margin: 15px;
-  padding: 14px 25px;
-  border: 0;
-  border-radius: 10px;
-  background: #7865ff;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
+  padding:13px 18px;
+  margin:8px 4px;
+  border:0;
+  border-radius:9px;
+  background:#168cff;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
 }
-#status { color: #a9b5ff; }
+button:hover { background:#075fc5; }
+.secondary { background:#7045c7; }
+.result {
+  background:#0d1836;
+  padding:15px;
+  border-radius:10px;
+  margin-top:20px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+a { color:#73d4ff; }
+footer {
+  text-align:center;
+  padding:25px;
+  color:#b9c9e9;
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>🎬 My AI Video Studio</h1>
-<p>Create your own AI videos</p>
+<p>Create Your Own AI Stories & Videos</p>
 </header>
+
 <div class="container">
-<h2>Text to Video</h2>
-<p>Describe the video you want to create</p>
-<textarea id="prompt" placeholder="Example: A small boat crossing huge ocean waves..."></textarea>
-<br>
-<button onclick="generateVideo()">Generate Video</button>
-<p id="status">Your AI video studio is ready!</p>
+
+<h2>✨ AI Story Video Creator</h2>
+<p>Write your story and create an AI video prompt.</p>
+
+<label>Choose Video Format</label>
+<select id="format">
+<option value="9:16 vertical portrait">9:16 YouTube Shorts / Reels</option>
+<option value="16:9 horizontal landscape">16:9 YouTube Video</option>
+<option value="1:1 square">1:1 Square Video</option>
+</select>
+
+<label>Choose Video Duration</label>
+<select id="duration">
+<option>10 seconds</option>
+<option>15 seconds</option>
+<option selected>30 seconds</option>
+<option>60 seconds</option>
+</select>
+
+<label>Choose Story Type</label>
+<select id="storyType">
+<option>Emotional Animal Story</option>
+<option>Funny Cartoon Story</option>
+<option>Village Life Story</option>
+<option>Nature and Forest Story</option>
+<option>Children's Moral Story</option>
+<option>Adventure Story</option>
+</select>
+
+<label>Describe Your Story</label>
+<textarea id="story" placeholder="Example: A little squirrel saves a baby bird from the rain..."></textarea>
+
+<button onclick="makePrompt()">✨ Create AI Prompt</button>
+<button class="secondary" onclick="sampleStory()">📖 Sample Story</button>
+
+<div class="result" id="result">
+Your AI video prompt will appear here.
 </div>
+
+<button onclick="copyPrompt()">📋 Copy Prompt</button>
+
+<hr>
+
+<h2>🎥 Create Your Video</h2>
+<p>Copy your prompt and try an external AI video service.</p>
+
+<button onclick="openAI('https://klingai.com/')">
+Open Kling AI
+</button>
+
+<button class="secondary" onclick="openAI('https://pixverse.ai/')">
+Open PixVerse
+</button>
+
+<button onclick="openAI('https://pika.art/')">
+Open Pika
+</button>
+
+<p id="status"></p>
+
+</div>
+
+<footer>
+My AI Video Studio © 2026
+<br>
+Created for Creative Video Makers
+</footer>
+
 <script>
-function generateVideo() {
-  const prompt = document.getElementById("prompt").value.trim();
-  const status = document.getElementById("status");
-  if (!prompt) {
-    status.innerText = "Please enter a video description!";
+let finalPrompt = "";
+
+function makePrompt() {
+  const story = document.getElementById("story").value.trim();
+  const format = document.getElementById("format").value;
+  const duration = document.getElementById("duration").value;
+  const type = document.getElementById("storyType").value;
+
+  if (!story) {
+    document.getElementById("status").innerText =
+      "Please enter your story first.";
     return;
   }
-  status.innerText = "Prompt received! AI video generation API will be connected next.";
+
+  finalPrompt = `
+Create a beautiful ${duration} 3D animated short film.
+
+Story type: ${type}
+
+Story:
+${story}
+
+Video requirements:
+- Video format: ${format}
+- Beautiful cinematic animation.
+- High quality 3D characters.
+- Consistent characters in every scene.
+- Natural movements and expressions.
+- Beautiful lighting and backgrounds.
+- Smooth camera movements.
+- Emotional storytelling.
+- Professional sound effects.
+- No unwanted text or watermarks.
+`;
+
+  document.getElementById("result").innerText = finalPrompt;
+  document.getElementById("status").innerText =
+    "Your AI video prompt is ready!";
+}
+
+function sampleStory() {
+  document.getElementById("story").value =
+    "A tiny cute squirrel finds a baby bird lying under a big tree in a beautiful green forest. The squirrel carefully picks up the baby bird, climbs the tree and returns it to its nest. The mother bird happily welcomes her baby. The squirrel smiles and waves goodbye.";
+  makePrompt();
+}
+
+function copyPrompt() {
+  if (!finalPrompt) {
+    document.getElementById("status").innerText =
+      "Create a prompt first.";
+    return;
+  }
+
+  navigator.clipboard.writeText(finalPrompt)
+    .then(() => {
+      document.getElementById("status").innerText =
+        "Prompt copied successfully!";
+    })
+    .catch(() => {
+      document.getElementById("status").innerText =
+        "Please select and copy the prompt manually.";
+    });
+}
+
+function openAI(url) {
+  window.open(url, "_blank", "noopener");
 }
 </script>
+
 </body>
 </html>
